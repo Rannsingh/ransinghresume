@@ -3,212 +3,652 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ran Singh — Resume</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Ran Singh – Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --teal: #006B6B;
-    --teal-dark: #004F4F;
-    --teal-light: #E0F2F2;
-    --teal-mid: #3A9090;
-    --ink: #111820;
-    --muted: #5A6A72;
-    --rule: #D0E4E4;
-    --bg: #F2F7F7;
-    --white: #FFFFFF;
-    --gold: #C8891A;
-    --gold-light: #FDF3E0;
+    --ink: #0f1923;
+    --blue: #1F4E79;
+    --blue-mid: #2E6DA4;
+    --blue-light: #EBF3FA;
+    --rule: #C8D8E8;
+    --muted: #5a6a7a;
+    --bg: #F4F6F8;
+    --white: #ffffff;
+    --accent: #E8A020;
   }
+
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
   html { scroll-behavior: smooth; }
-  body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
 
-  .header { background: var(--teal-dark); padding: 64px 80px 0; position: relative; overflow: hidden; }
-  .header-bg-circle { position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,0.06); }
-  .header-bg-circle:nth-child(1) { width: 500px; height: 500px; right: -100px; top: -200px; }
-  .header-bg-circle:nth-child(2) { width: 300px; height: 300px; right: 80px; top: -50px; }
-  .header-bg-circle:nth-child(3) { width: 160px; height: 160px; right: 160px; top: 60px; }
-  .header-inner { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; }
-  .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 32px; }
-  .name-block { flex: 1; }
-  .name-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 3.5px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 10px; }
-  h1 { font-family: 'DM Serif Display', serif; font-size: clamp(52px, 7vw, 80px); font-weight: 400; color: var(--white); line-height: 0.95; letter-spacing: -1.5px; margin-bottom: 14px; }
-  .tagline { font-size: 14px; color: rgba(255,255,255,0.5); font-weight: 300; font-style: italic; font-family: 'DM Serif Display', serif; }
-  .download-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; background: var(--gold); color: var(--white); font-family: 'Outfit', sans-serif; font-size: 12.5px; font-weight: 600; text-decoration: none; border-radius: 6px; transition: all 0.2s; white-space: nowrap; margin-top: 6px; }
-  .download-btn:hover { background: #b07810; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(200,137,26,0.4); }
-  .contact-bar { display: flex; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 32px; }
-  .contact-item { display: flex; align-items: center; gap: 7px; padding: 14px 24px 14px 0; margin-right: 16px; font-size: 12.5px; color: rgba(255,255,255,0.6); text-decoration: none; border-bottom: 2px solid transparent; transition: all 0.2s; }
-  .contact-item:hover { color: var(--white); border-bottom-color: var(--gold); }
-  .contact-item svg { width: 13px; height: 13px; flex-shrink: 0; }
-  .header-wave { display: block; width: 100%; height: 48px; background: var(--bg); clip-path: ellipse(60% 100% at 50% 100%); margin-top: -1px; }
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
 
-  .main { max-width: 1060px; margin: 0 auto; padding: 20px 80px 80px; display: grid; grid-template-columns: 1fr 300px; gap: 60px; align-items: start; }
+  /* Sidebar nav */
+  .sidenav {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 56px;
+    background: var(--blue);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 0;
+    gap: 28px;
+    z-index: 100;
+  }
 
-  .section { margin-bottom: 40px; }
-  .section-label { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-  .section-label-text { font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); white-space: nowrap; }
-  .section-label-line { flex: 1; height: 1px; background: var(--rule); }
-  .summary { font-size: 15px; line-height: 1.8; color: #2C3C42; font-weight: 300; text-align: justify; }
+  .sidenav-logo {
+    font-family: 'Crimson Pro', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    margin-bottom: 10px;
+  }
 
-  .job { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
-  .job:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
-  .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 3px; flex-wrap: wrap; }
-  .job-title { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--ink); }
-  .job-date { font-size: 11.5px; font-weight: 500; color: var(--white); background: var(--teal); padding: 3px 10px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
-  .job-org { font-size: 13px; color: var(--teal-mid); font-weight: 500; margin-bottom: 10px; }
-  .bullets { list-style: none; }
-  .bullets li { font-size: 13.5px; color: #384850; font-weight: 300; line-height: 1.65; padding: 3px 0 3px 18px; position: relative; }
-  .bullets li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 18px; line-height: 1.3; }
+  .sidenav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: auto;
+  }
 
-  .sidebar { position: sticky; top: 30px; }
-  .card { background: var(--white); border-radius: 10px; padding: 22px; margin-bottom: 16px; box-shadow: 0 2px 12px rgba(0,107,107,0.07); border: 1px solid var(--rule); }
-  .card-title { font-size: 10px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--teal-light); }
-  .edu-degree { font-family: 'DM Serif Display', serif; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
-  .edu-uni { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
-  .badges { display: flex; gap: 6px; flex-wrap: wrap; }
-  .badge { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 4px; }
-  .badge-teal { background: var(--teal-light); color: var(--teal-dark); }
-  .badge-gold { background: var(--gold-light); color: var(--gold); }
-  .cert { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--teal-light); }
-  .cert:last-child { border-bottom: none; padding-bottom: 0; }
-  .cert-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
-  .cert-name { font-size: 13px; font-weight: 500; color: var(--ink); }
-  .cert-issuer { font-size: 11.5px; color: var(--muted); }
-  .skill-group { margin-bottom: 12px; }
-  .skill-group:last-child { margin-bottom: 0; }
-  .skill-cat { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-  .skill-pills { display: flex; flex-wrap: wrap; gap: 5px; }
-  .skill-pill { font-size: 12px; color: var(--teal-dark); background: var(--teal-light); padding: 3px 10px; border-radius: 4px; transition: all 0.2s; cursor: default; }
-  .skill-pill:hover { background: var(--teal); color: var(--white); }
-  .lang-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--teal-light); font-size: 13px; }
-  .lang-item:last-child { border-bottom: none; }
-  .lang-name { font-weight: 500; }
-  .lang-level { font-size: 11.5px; color: var(--muted); }
+  .sidenav-link {
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: all 0.2s;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
 
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-  .header-inner > * { animation: fadeUp 0.55s ease both; }
-  .header-top { animation-delay: 0.05s; }
-  .contact-bar { animation-delay: 0.2s; }
-  .section, .card { animation: fadeUp 0.45s ease both; animation-delay: 0.15s; }
+  .sidenav-link:hover, .sidenav-link.active {
+    background: rgba(255,255,255,0.15);
+    color: var(--white);
+  }
 
-  @media (max-width: 760px) {
-    .header { padding: 40px 24px 0; }
-    .header-top { flex-direction: column; }
-    .main { grid-template-columns: 1fr; padding: 20px 24px 60px; gap: 0; }
-    .sidebar { position: static; }
-    h1 { font-size: 48px; }
+  /* Main layout */
+  .main {
+    margin-left: 56px;
+    min-height: 100vh;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--blue);
+    padding: 56px 60px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    border: 60px solid rgba(255,255,255,0.05);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: 60px; bottom: -80px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 40px solid rgba(255,255,255,0.04);
+  }
+
+  .hero-inner { position: relative; z-index: 1; max-width: 800px; }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .hero h1 {
+    font-family: 'Crimson Pro', serif;
+    font-size: clamp(48px, 6vw, 72px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    margin-bottom: 32px;
+    font-style: italic;
+    font-family: 'Crimson Pro', serif;
+  }
+
+  .hero-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .contact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .contact-pill:hover {
+    background: rgba(255,255,255,0.2);
+    color: var(--white);
+  }
+
+  .contact-pill svg { width: 13px; height: 13px; opacity: 0.7; }
+
+  .hero-actions { display: flex; gap: 12px; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 24px;
+    background: var(--accent);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-primary:hover { background: #f0b030; transform: translateY(-1px); }
+
+  /* Content area */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 60px;
+  }
+
+  /* Section */
+  .section { margin-bottom: 44px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .section-num {
+    font-family: 'Crimson Pro', serif;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .section-title {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* Summary */
+  .summary-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #2a3a4a;
+    font-weight: 300;
+    max-width: 760px;
+    text-align: justify;
+  }
+
+  /* Timeline jobs */
+  .timeline { position: relative; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--blue), var(--rule));
+  }
+
+  .job {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 28px;
+  }
+
+  .job:last-child { margin-bottom: 0; }
+
+  .job::before {
+    content: '';
+    position: absolute;
+    left: -5px; top: 8px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--blue);
+  }
+
+  .job-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 3px;
+    flex-wrap: wrap;
+  }
+
+  .job-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .job-date {
+    font-size: 12px;
+    color: var(--white);
+    background: var(--blue-mid);
+    padding: 3px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  .job-org {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .job-bullets { list-style: none; }
+
+  .job-bullets li {
+    font-size: 13.5px;
+    color: #3a4a5a;
+    font-weight: 300;
+    line-height: 1.65;
+    padding: 3px 0 3px 16px;
+    position: relative;
+  }
+
+  .job-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 11px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* Two columns */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+  /* Education */
+  .edu-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .edu-uni { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+
+  .badges { display: flex; gap: 8px; }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.3px;
+  }
+
+  .badge-blue { background: var(--blue-light); color: var(--blue); }
+  .badge-gold { background: #FFF3D0; color: #8a5f10; }
+
+  /* Certs */
+  .cert { display: flex; gap: 10px; margin-bottom: 12px; align-items: flex-start; }
+
+  .cert-icon {
+    width: 28px; height: 28px;
+    border-radius: 4px;
+    background: var(--blue-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cert-icon svg { width: 14px; height: 14px; color: var(--blue); }
+
+  .cert-name { font-size: 13.5px; font-weight: 500; color: var(--ink); }
+  .cert-body { font-size: 12px; color: var(--muted); }
+
+  /* Skills */
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; }
+
+  .skill-row { display: flex; align-items: baseline; gap: 10px; }
+
+  .skill-cat {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--blue);
+    min-width: 110px;
+    flex-shrink: 0;
+  }
+
+  .skill-list { font-size: 13.5px; color: #2a3a4a; font-weight: 300; line-height: 1.5; }
+
+  /* Languages */
+  .lang-row { display: flex; gap: 24px; }
+
+  .lang {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .lang-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+
+  .lang-level { font-size: 12px; color: var(--muted); font-style: italic; }
+
+  /* Animations */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-inner > * {
+    animation: slideUp 0.55s ease both;
+  }
+  .hero-eyebrow { animation-delay: 0.05s; }
+  .hero h1 { animation-delay: 0.15s; }
+  .hero-sub { animation-delay: 0.22s; }
+  .hero-contacts { animation-delay: 0.3s; }
+  .hero-actions { animation-delay: 0.38s; }
+
+  .section {
+    animation: slideUp 0.45s ease both;
+    animation-delay: 0.1s;
+  }
+
+  @media (max-width: 720px) {
+    .sidenav { display: none; }
+    .main { margin-left: 0; }
+    .hero, .content { padding: 32px 24px; }
+    .cols, .skills-grid { grid-template-columns: 1fr; }
+    .job-meta { flex-direction: column; }
   }
 </style>
 </head>
 <body>
 
-<header class="header">
-  <div class="header-bg-circle"></div>
-  <div class="header-bg-circle"></div>
-  <div class="header-bg-circle"></div>
-  <div class="header-inner">
-    <div class="header-top">
-      <div class="name-block">
-        <div class="name-eyebrow">Curriculum Vitae</div>
-        <h1>Ran Singh</h1>
-        <div class="tagline">Computer Science Educator &amp; Technology Professional</div>
-      </div>
-      <a href="Ran_Singh_Resume_Final.pdf" download class="download-btn">
-        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zm-8 2V5h2v6h1.17L12 13.17 9.83 11H11zm-6 7h14v2H5z"/></svg>
-        Download Resume
-      </a>
-    </div>
-    <div class="contact-bar">
-      <a href="tel:+919896800929" class="contact-item"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>+91-9896800929</a>
-      <a href="mailto:rsrana.rs@gmail.com" class="contact-item"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>rsrana.rs@gmail.com</a>
-      <span class="contact-item"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Sirsa, Haryana, India</span>
-      <a href="https://www.linkedin.com/in/ran-singh-81b709106/" target="_blank" class="contact-item"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
-      <a href="https://rannsingh.github.io/ransinghresume/" target="_blank" class="contact-item"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.09.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.603-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836a9.59 9.59 0 012.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.577.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>GitHub</a>
-    </div>
+<!-- Side Nav -->
+<nav class="sidenav">
+  <div class="sidenav-logo">RS</div>
+  <div class="sidenav-links">
+    <a href="#summary" class="sidenav-link" title="Summary">S</a>
+    <a href="#experience" class="sidenav-link" title="Experience">E</a>
+    <a href="#education" class="sidenav-link" title="Education">Ed</a>
+    <a href="#skills" class="sidenav-link" title="Skills">Sk</a>
   </div>
-  <div class="header-wave"></div>
-</header>
+</nav>
 
+<!-- Main -->
 <div class="main">
-  <main>
-    <div class="section">
-      <div class="section-label"><span class="section-label-text">Profile Summary</span><div class="section-label-line"></div></div>
-      <p class="summary">Computer Science professional with over 14 years of combined experience in software development and academia. Served as Assistant Professor teaching graduate and post-graduate courses in C, C++, Data Structures, and Algorithm Design, and as a Software Developer building applications using Java, JavaScript, HTML, CSS, and SQL. Seeking a faculty position to leverage both industry expertise and academic passion to inspire students and contribute to institutional excellence.</p>
-    </div>
 
-    <div class="section">
-      <div class="section-label"><span class="section-label-text">Work Experience</span><div class="section-label-line"></div></div>
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Computer Science Professional</div>
+      <h1>Ran Singh</h1>
+      <div class="hero-sub">Educator · Developer · IT Specialist · 14+ Years Experience</div>
 
-      <div class="job">
-        <div class="job-top"><div class="job-title">Freelancer – Tutor, Developer &amp; IT Support</div><div class="job-date">May 2016 – Present</div></div>
-        <div class="job-org">Self-Employed &nbsp;·&nbsp; Sirsa, Haryana, India</div>
-        <ul class="bullets">
-          <li>Tutored students in C, C++, Java, Python, Data Structures and Algorithm Design at graduate and post-graduate level.</li>
-          <li>Developed and delivered custom software and web applications for clients using Java, JavaScript, HTML, CSS, and SQL.</li>
-          <li>Provided end-to-end IT support including hardware troubleshooting, software installation, and network setup.</li>
-        </ul>
+      <div class="hero-contacts">
+        <a href="tel:+919896800929" class="contact-pill">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          +91-9896800929
+        </a>
+        <a href="mailto:rsrana.rs@gmail.com" class="contact-pill">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          rsrana.rs@gmail.com
+        </a>
+        <span class="contact-pill">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Sirsa, Haryana, India
+        </span>
+        <a href="https://www.linkedin.com/in/ran-singh-81b709106/" target="_blank" class="contact-pill">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          linkedin.com/in/ran-singh-81b709106
+        </a>
       </div>
 
-      <div class="job">
-        <div class="job-top"><div class="job-title">Assistant Professor – Computer Science</div><div class="job-date">Aug 2013 – Apr 2016</div></div>
-        <div class="job-org">Manohar Memorial PG College, Fatehabad</div>
-        <ul class="bullets">
-          <li>Taught graduate and post-graduate courses in C, C++, Data Structures, and Algorithm Design.</li>
-          <li>Conducted practical lab sessions and mentored students on academic projects and competitive examinations.</li>
-          <li>Evaluated examinations, assignments, and term projects, maintaining high academic standards.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-top"><div class="job-title">Computer Instructor cum Technical Assistant</div><div class="job-date">Jun 2008 – Jan 2009</div></div>
-        <div class="job-org">Indira Gandhi Government PG College, Tohana</div>
-        <ul class="bullets">
-          <li>Delivered hands-on training in computer fundamentals, hardware troubleshooting, and software applications.</li>
-          <li>Managed computer lab resources and maintained technical infrastructure.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-top"><div class="job-title">Software Developer</div><div class="job-date">Jul 2006 – Jul 2007</div></div>
-        <div class="job-org">CRC Information Technology</div>
-        <ul class="bullets">
-          <li>Developed and maintained software applications using Java and web technologies for diverse client requirements.</li>
-          <li>Managed databases using SQL and collaborated with the team to design, test, and deploy solutions.</li>
-        </ul>
+      <div class="hero-actions">
+        <a href="Ran_Singh_Resume_Final.pdf" download class="btn-primary">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zm-8 2V5h2v6h1.17L12 13.17 9.83 11H11zm-6 7h14v2H5z"/></svg>
+          Download Resume PDF
+        </a>
       </div>
     </div>
-  </main>
+  </header>
 
-  <aside class="sidebar">
-    <div class="card">
-      <div class="card-title">Education</div>
-      <div class="edu-degree">Master of Computer Applications (MCA)</div>
-      <div class="edu-uni">Punjab Technical University (PTU)</div>
-      <div class="badges"><span class="badge badge-teal">2012</span><span class="badge badge-gold">75% Aggregate</span></div>
+  <!-- Content -->
+  <div class="content">
+
+    <!-- Summary -->
+    <div class="section" id="summary">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <span class="section-title">Profile Summary</span>
+        <div class="section-rule"></div>
+      </div>
+      <p class="summary-text">Computer Science professional with over 14 years of combined experience in software development and academia. Served as Assistant Professor teaching graduate and post-graduate courses in C, C++, Data Structures, and Algorithm Design, and as a Software Developer building applications using Java, JavaScript, HTML, CSS, and SQL. Seeking a faculty position to leverage both industry expertise and academic passion to inspire students and contribute to institutional excellence.</p>
     </div>
 
-    <div class="card">
-      <div class="card-title">Certifications</div>
-      <div class="cert"><div class="cert-dot"></div><div><div class="cert-name">'A' Level</div><div class="cert-issuer">NIELIT, Delhi</div></div></div>
-      <div class="cert"><div class="cert-dot"></div><div><div class="cert-name">'O' Level</div><div class="cert-issuer">NIELIT, Delhi</div></div></div>
+    <!-- Experience -->
+    <div class="section" id="experience">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <span class="section-title">Work Experience</span>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="timeline">
+        <div class="job">
+          <div class="job-meta">
+            <div class="job-title">Freelancer – Tutor, Developer &amp; IT Support</div>
+            <div class="job-date">May 2016 – Present</div>
+          </div>
+          <div class="job-org">Self-Employed &nbsp;·&nbsp; Sirsa, Haryana, India</div>
+          <ul class="job-bullets">
+            <li>Tutored students in C, C++, Java, Python, Data Structures and Algorithm Design at graduate and post-graduate level.</li>
+            <li>Developed and delivered custom software and web applications for clients using Java, JavaScript, HTML, CSS, and SQL.</li>
+            <li>Provided end-to-end IT support including hardware troubleshooting, software installation, and network setup.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-meta">
+            <div class="job-title">Assistant Professor, Computer Science</div>
+            <div class="job-date">Aug 2013 – Apr 2016</div>
+          </div>
+          <div class="job-org">Manohar Memorial PG College, Fatehabad</div>
+          <ul class="job-bullets">
+            <li>Taught graduate and post-graduate courses in C, C++, Data Structures, and Algorithm Design.</li>
+            <li>Conducted practical lab sessions and mentored students on academic projects and competitive examinations.</li>
+            <li>Evaluated examinations, assignments, and term projects, maintaining high academic standards.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-meta">
+            <div class="job-title">Computer Instructor cum Technical Assistant</div>
+            <div class="job-date">Jun 2008 – Jan 2009</div>
+          </div>
+          <div class="job-org">Indira Gandhi Government PG College, Tohana</div>
+          <ul class="job-bullets">
+            <li>Delivered hands-on training in computer fundamentals, hardware troubleshooting, and software applications.</li>
+            <li>Managed computer lab resources and maintained technical infrastructure.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-meta">
+            <div class="job-title">Software Developer</div>
+            <div class="job-date">Jul 2006 – Jul 2007</div>
+          </div>
+          <div class="job-org">CRC Information Technology</div>
+          <ul class="job-bullets">
+            <li>Developed and maintained software applications using Java and web technologies for diverse client requirements.</li>
+            <li>Managed databases using SQL and collaborated with the team to design, test, and deploy solutions.</li>
+          </ul>
+        </div>
+      </div>
     </div>
 
-    <div class="card">
-      <div class="card-title">Technical Skills</div>
-      <div class="skill-group"><div class="skill-cat">Languages</div><div class="skill-pills"><span class="skill-pill">C</span><span class="skill-pill">C++</span><span class="skill-pill">Java</span><span class="skill-pill">Python</span></div></div>
-      <div class="skill-group"><div class="skill-cat">Web</div><div class="skill-pills"><span class="skill-pill">HTML</span><span class="skill-pill">CSS</span><span class="skill-pill">JavaScript</span></div></div>
-      <div class="skill-group"><div class="skill-cat">Database</div><div class="skill-pills"><span class="skill-pill">SQL</span><span class="skill-pill">MS Excel</span><span class="skill-pill">Google Sheets</span><span class="skill-pill">Data Visualization</span><span class="skill-pill">Statistical Analysis</span></div></div>
-      <div class="skill-group"><div class="skill-cat">Core CS</div><div class="skill-pills"><span class="skill-pill">OOP</span><span class="skill-pill">Data Structures</span><span class="skill-pill">Algorithms</span></div></div>
-      <div class="skill-group"><div class="skill-cat">Hardware</div><div class="skill-pills"><span class="skill-pill">Assembling</span><span class="skill-pill">Troubleshooting</span></div></div>
+    <!-- Education & Certifications -->
+    <div class="section" id="education">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <span class="section-title">Education &amp; Certifications</span>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="cols">
+        <div>
+          <div class="edu-title">Master of Computer Applications (MCA)</div>
+          <div class="edu-uni">Punjab Technical University (PTU)</div>
+          <div class="badges">
+            <span class="badge badge-blue">2012</span>
+            <span class="badge badge-gold">75% Aggregate</span>
+          </div>
+        </div>
+        <div>
+          <div class="cert">
+            <div class="cert-icon">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            </div>
+            <div>
+              <div class="cert-name">A Level Certification</div>
+              <div class="cert-body">NIELIT, New Delhi</div>
+            </div>
+          </div>
+          <div class="cert">
+            <div class="cert-icon">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            </div>
+            <div>
+              <div class="cert-name">O Level Certification</div>
+              <div class="cert-body">NIELIT, New Delhi</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="card">
-      <div class="card-title">Languages</div>
-      <div class="lang-item"><span class="lang-name">Hindi</span><span class="lang-level">Native</span></div>
-      <div class="lang-item"><span class="lang-name">English</span><span class="lang-level">Professional</span></div>
+    <!-- Skills -->
+    <div class="section" id="skills">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <span class="section-title">Technical Skills</span>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-row">
+          <div class="skill-cat">Languages</div>
+          <div class="skill-list">C, C++, Java, Python</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Web</div>
+          <div class="skill-list">HTML, CSS, JavaScript</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Database</div>
+          <div class="skill-list">SQL, Microsoft Excel, Google Sheets, Data Visualization, Statistical Analysis</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Core CS</div>
+          <div class="skill-list">OOP, Data Structures, Algorithm Design</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Hardware</div>
+          <div class="skill-list">Computer Assembling, Troubleshooting</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Languages</div>
+          <div class="skill-list">Hindi (Native), English (Professional)</div>
+        </div>
+      </div>
     </div>
-  </aside>
+
+  </div>
 </div>
+
+<script>
+  // Highlight active section in sidenav
+  const links = document.querySelectorAll('.sidenav-link');
+  const sections = document.querySelectorAll('.section[id]');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.sidenav-link[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
 
 </body>
 </html>
